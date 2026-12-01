@@ -1183,6 +1183,212 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* In-Page Document Reader Modal */
+        .doc-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 31, 58, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .doc-modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .doc-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 960px;
+            max-height: 90vh;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .doc-modal-header {
+            padding: 18px 24px;
+            background: var(--navy);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .doc-modal-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .doc-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .doc-modal-tab-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .doc-modal-tab-btn:hover, .doc-modal-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary-light);
+        }
+
+        .doc-modal-close {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .doc-modal-close:hover {
+            background: rgba(239, 68, 68, 0.85);
+        }
+
+        .doc-modal-body {
+            padding: 28px;
+            overflow-y: auto;
+            flex: 1;
+            background: #f8fafc;
+        }
+
+        .doc-section {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .doc-section h4 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-soft);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .doc-section p, .doc-section li {
+            font-size: 0.93rem;
+            color: var(--text-sub);
+            line-height: 1.65;
+        }
+
+        .doc-section ul {
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .doc-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .doc-mini-stat {
+            background: var(--primary-soft);
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .doc-mini-stat strong {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .doc-mini-stat span {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.88rem;
+        }
+
+        .doc-table th, .doc-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .doc-table th {
+            background: var(--bg-subtle);
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .doc-iframe-wrap {
+            width: 100%;
+            height: 68vh;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .doc-iframe-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .doc-modal-backdrop { padding: 10px; }
+            .doc-modal-header { padding: 14px 16px; flex-wrap: wrap; }
+            .doc-modal-body { padding: 16px; }
+            .doc-mini-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1240,18 +1446,18 @@
             <p class="hero-anim-3">단순한 운이 아닌 4.5TB 빅데이터와 SQL 상관관계 알고리즘을 기반으로 최적의 투찰 통계를 도출합니다. 국가 표준 조달 가이드를 준수하며 회원사의 실질적인 수주 성공률을 제고합니다.</p>
 
             <div class="hero-btns hero-anim-4">
-                <a href="비드라이트 기업보고서.pdf" target="_blank" class="btn-primary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    비드라이트 기업보고서 (PDF)
-                </a>
+                <button type="button" class="btn-primary" id="openReportBtn" style="border:none;cursor:pointer;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    비드라이트 기업보고서
+                </button>
                 <a href="https://비드라이트.com" target="_blank" class="btn-outline-primary">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     공식 홈페이지 바로가기
                 </a>
-                <a href="비드라이트_정보제공약관_계약서.pdf" target="_blank" class="btn-secondary">
+                <button type="button" class="btn-secondary" id="openTermsBtn" style="cursor:pointer;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    서비스 이용약관 안내
-                </a>
+                    서비스 이용약관 바로보기
+                </button>
             </div>
 
             <div class="focus-areas hero-anim-5">
@@ -1531,6 +1737,22 @@
         <p>© 2026 비드라이트 (BIDRIGHT). All rights reserved. | 공공조달 데이터 분석 기반 기업 파트너</p>
     </footer>
 
+    
+    <!-- In-Page Document Reader Modal (Zero-Download Web Reading) -->
+    <div class="doc-modal-backdrop" id="docModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+        <div class="doc-modal">
+            <div class="doc-modal-header">
+                <div class="doc-modal-title" id="docModalTitle">비드라이트 기업보고서 (웹 바로보기)</div>
+                <div class="doc-modal-actions">
+                    <button type="button" class="doc-modal-tab-btn active" id="tabWebView">웹 요약 바로보기</button>
+                    <button type="button" class="doc-modal-tab-btn" id="tabPdfView">원본 PDF 뷰어</button>
+                    <button type="button" class="doc-modal-close" id="docModalClose" aria-label="닫기">&times;</button>
+                </div>
+            </div>
+            <div class="doc-modal-body" id="docModalBody"></div>
+        </div>
+    </div>
+
     <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
@@ -1691,6 +1913,118 @@
             } else {
                 revealTargets.forEach(function(el) { el.classList.add('visible'); });
             }
+
+            // In-Page Document Reader Modal Logic (No Forced Download!)
+            const backdrop = document.getElementById('docModalBackdrop');
+            const modalTitle = document.getElementById('docModalTitle');
+            const modalBody = document.getElementById('docModalBody');
+            const closeBtn = document.getElementById('docModalClose');
+            const tabWebView = document.getElementById('tabWebView');
+            const tabPdfView = document.getElementById('tabPdfView');
+            const openReportBtn = document.getElementById('openReportBtn');
+            const openTermsBtn = document.getElementById('openTermsBtn');
+
+            let currentDocType = 'report';
+            let currentTab = 'web';
+
+            const reportWebHtml = `
+                <div class="doc-section">
+                    <h4>01. 핵심 요약 (Executive Summary)</h4>
+                    <p>비드라이트는 단순 확률이 아닌 과학적 추론과 데이터 모델링을 기반으로 전략적 낙찰을 설계하는 공공조달 데이터 분석 기업입니다. 발주 지자체·교육청별 예정가격 편차 특수 변수(A값 등)를 분리 분석하고, 보편적 투찰 업체가 밀집하는 과포화 사정율 구간을 회피해 블루오션 밴드를 선정합니다.</p>
+                    <div class="doc-mini-grid">
+                        <div class="doc-mini-stat"><strong>98% ~ 102%</strong><span>조달청 및 국가기관 최적 범위</span></div>
+                        <div class="doc-mini-stat"><strong>97% ~ 103%</strong><span>지방자치단체 및 교육청 범위</span></div>
+                        <div class="doc-mini-stat"><strong>92% ~ 100%</strong><span>한국전력공사(KEPCO) 변동 적용</span></div>
+                    </div>
+                </div>
+                <div class="doc-section">
+                    <h4>02. 주요 성과 및 연도별 데이터 지표</h4>
+                    <p>4.5TB 입찰 분석 데이터와 10만+ 건설사 투찰 습관 데이터를 바탕으로 매년 압도적인 낙찰 성과를 입증하고 있습니다.</p>
+                    <table class="doc-table">
+                        <thead><tr><th>구분</th><th>2025년 연간 실적</th><th>2026년 실적 (상반기 / 11.12 누적)</th></tr></thead>
+                        <tbody>
+                            <tr><td>총 낙찰 건수</td><td>404건</td><td>상반기 539건 (분석 1팀 누적 300+건)</td></tr>
+                            <tr><td>누적 낙찰가액</td><td>39,451,750,400원</td><td>33,157,345,340원 (연간 목표 초과 예상)</td></tr>
+                            <tr><td>평균 낙찰 기대율</td><td>15.7% (연평균)</td><td>12.1% (최근 6개월 기준 최상위권)</td></tr>
+                            <tr><td>최다·평균 낙찰사정율</td><td>약 100.127 ~ 100.495%</td><td>예정가격 대비 약 99.8% 달성</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="doc-section">
+                    <h4>03. 회원사 낙찰 분포 및 기술적 역량</h4>
+                    <ul>
+                        <li><strong>회원사 연평균 낙찰 4.32건:</strong> 전체 회원사의 90% 이상이 최소 연 1회 이상 유의미한 낙찰 실적을 수취하고 있으며, 최다 수혜 기업은 연간 20건 낙찰을 기록했습니다.</li>
+                        <li><strong>고정밀 데이터 파이프라인:</strong> 이상치(Outlier) 필터링, 지수이동평균(EMA) 가중치, 하이퍼스케일 SQL 상관관계 분석 및 국가공인 공공조달관리사(PPM) 표준 직무 기준을 준수합니다.</li>
+                        <li><strong>토탈 케어 &amp; 제휴 혜택:</strong> 실태조사·사기 팩스 사전 차단, 적격심사·착공 서류 서포트, 월간 투찰 전략 리포트 발행, NICE 디앤비 기업신용평가·TCB 수수료 30% 상시 감면.</li>
+                    </ul>
+                </div>
+            `;
+
+            const termsWebHtml = `
+                <div class="doc-section">
+                    <h4>비드라이트 서비스 이용약관 및 정보제공 안내</h4>
+                    <p>아래 창에서 별도 파일 다운로드 없이 서비스 이용약관 전문을 바로 확인하실 수 있습니다. 모바일 환경에서 PDF 미리보기가 보이지 않을 경우 상단의 <strong>원본 PDF 뷰어</strong> 또는 아래 안내를 이용해 주세요.</p>
+                </div>
+                <div class="doc-iframe-wrap">
+                    <iframe src="비드라이트_정보제공약관_계약서.pdf#toolbar=0&navpanes=0&view=FitH" title="비드라이트 서비스 이용약관"></iframe>
+                </div>
+            `;
+
+            function renderModalContent() {
+                tabWebView.classList.toggle('active', currentTab === 'web');
+                tabPdfView.classList.toggle('active', currentTab === 'pdf');
+
+                if (currentDocType === 'report') {
+                    modalTitle.textContent = '비드라이트 기업보고서 (웹 바로보기)';
+                    tabWebView.style.display = 'inline-block';
+                    if (currentTab === 'web') {
+                        modalBody.innerHTML = reportWebHtml;
+                    } else {
+                        modalBody.innerHTML = '<div class="doc-iframe-wrap"><iframe src="비드라이트 기업보고서.pdf#toolbar=0&navpanes=0&view=FitH" title="비드라이트 기업보고서 PDF"></iframe></div>';
+                    }
+                } else {
+                    modalTitle.textContent = '비드라이트 서비스 이용약관 안내';
+                    tabWebView.style.display = 'none';
+                    modalBody.innerHTML = termsWebHtml;
+                }
+            }
+
+            function openModal(docType) {
+                currentDocType = docType;
+                currentTab = docType === 'report' ? 'web' : 'pdf';
+                renderModalContent();
+                backdrop.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                backdrop.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            if (openReportBtn) {
+                openReportBtn.addEventListener('click', function() { openModal('report'); });
+            }
+            if (openTermsBtn) {
+                openTermsBtn.addEventListener('click', function() { openModal('terms'); });
+            }
+            if (tabWebView) {
+                tabWebView.addEventListener('click', function() { currentTab = 'web'; renderModalContent(); });
+            }
+            if (tabPdfView) {
+                tabPdfView.addEventListener('click', function() { currentTab = 'pdf'; renderModalContent(); });
+            }
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeModal);
+            }
+            if (backdrop) {
+                backdrop.addEventListener('click', function(e) {
+                    if (e.target === backdrop) closeModal();
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
+            });
         })();
     </script>
 </body>
